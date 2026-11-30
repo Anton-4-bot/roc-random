@@ -21,32 +21,32 @@
         let
           nightly = {
             x86_64-linux = {
-              archive = "roc_nightly-linux_x86_64-2026-10-13-b17d287.tar.gz";
-              hash = "sha256-O2E7FVvm6gTJoa5OMV+0z5EeLQtwlnCNB+8UdkfaV4s=";
-              directory = "roc_nightly-linux_x86_64-2026-10-13-b17d287";
+              archive = "roc_nightly-linux_x86_64-2026-11-30-67e986d.tar.gz";
+              hash = "sha256-/384nAh1rZvqZlR/mANsKVP5gPZ+XsDUVhhKjRzfrSg=";
+              directory = "roc_nightly-linux_x86_64-2026-11-30-67e986d";
             };
             aarch64-linux = {
-              archive = "roc_nightly-linux_arm64-2026-10-13-b17d287.tar.gz";
-              hash = "sha256-RCCNVZjsU80j1BlLu9Y6xH5pKT1Rk6zDGPgWNGshgDA=";
-              directory = "roc_nightly-linux_arm64-2026-10-13-b17d287";
+              archive = "roc_nightly-linux_arm64-2026-11-30-67e986d.tar.gz";
+              hash = "sha256-gGB+3s+4EaaVOsfEDrzb08RvaehtRl6EYsqI2h33QTY=";
+              directory = "roc_nightly-linux_arm64-2026-11-30-67e986d";
             };
             x86_64-darwin = {
-              archive = "roc_nightly-macos_x86_64-2026-10-13-b17d287.tar.gz";
-              hash = "sha256-qYtgYw83cvIfIrktO/el7W0Dg1yGolFFWSbxp2OYfiI=";
-              directory = "roc_nightly-macos_x86_64-2026-10-13-b17d287";
+              archive = "roc_nightly-macos_x86_64-2026-11-30-67e986d.tar.gz";
+              hash = "sha256-Wfuz8vc4gQ9ZqcNhcAhMaglIPRXXUSrJg0149c423dI=";
+              directory = "roc_nightly-macos_x86_64-2026-11-30-67e986d";
             };
             aarch64-darwin = {
-              archive = "roc_nightly-macos_apple_silicon-2026-10-13-b17d287.tar.gz";
-              hash = "sha256-KjzKpHjjrAVXyIu4gP7EOBED29LuWG8wrBeyLZw75vE=";
-              directory = "roc_nightly-macos_apple_silicon-2026-10-13-b17d287";
+              archive = "roc_nightly-macos_apple_silicon-2026-11-30-67e986d.tar.gz";
+              hash = "sha256-b5UBCXpw8R/4lAjj1OHg+oBImZefUo1TJGmHO9QdO84=";
+              directory = "roc_nightly-macos_apple_silicon-2026-11-30-67e986d";
             };
           }.${pkgs.stdenv.hostPlatform.system};
 
           roc-nightly = pkgs.stdenvNoCC.mkDerivation {
             pname = "roc-nightly";
-            version = "2026-10-13-b17d287";
+            version = "2026-11-30-67e986d";
             src = pkgs.fetchurl {
-              url = "https://github.com/roc-lang/nightlies/releases/download/nightly-2026-10-13-b17d287/${nightly.archive}";
+              url = "https://github.com/roc-lang/nightlies/releases/download/nightly-2026-11-30-67e986d/${nightly.archive}";
               inherit (nightly) hash;
             };
             dontBuild = true;
